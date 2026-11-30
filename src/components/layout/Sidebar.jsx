@@ -23,8 +23,9 @@ export function Sidebar({ page, setPage, shopName, onLogout }) {
         </div>
 
         {/* flex-1 + min-w-0 + truncate: naam lamba ho to ... ban jaye, controls ko dhakka na de */}
-        <p className="shop-logo4 md:w-60 uppercase text-amber-300 md:mt-2" title={shopName}>
+        <p className="shop-logo md:w-60 uppercase text-amber-300 md:mt-2" title={shopName}>
           {shopName || t("app.name")}
+        <div className="text-[10px] text-white">{t("app.tagline")}</div>
         </p>
 
         {/* sirf mobile: shop name ke opposite side (end) par */}
@@ -50,7 +51,7 @@ export function Sidebar({ page, setPage, shopName, onLogout }) {
             key={k}
             onClick={() => setPage(k)}
             className={cx(
-              "flex items-center gap-3 whitespace-nowrap rounded-xl px-3 py-2.5 text-start text-sm font-medium transition",
+              "flex items-center gap-3 uppercase whitespace-nowrap rounded-xl px-3 py-2.5 text-start text-sm font-medium transition",
               page === k ? "bg-white/15 text-white shadow-inner" : "text-emerald-200 hover:bg-white/10",
             )}
           >

@@ -65,7 +65,7 @@ export function CustomerLedger({ db, upd, params, go, open, close, toast }) {
 
       <Card>
         <div className="flex flex-wrap items-start gap-5">
-            <div className="grid h-20 w-20 shrink-0 place-items-center rounded-2xl bg-emerald-100 text-3xl font-bold text-emerald-700">
+            <div className="grid md:h-20 md:w-20 h-10 w-10 shrink-0 place-items-center rounded-2xl bg-emerald-100 text-3xl font-bold text-emerald-700">
               {Array.from(c.name.trim())[0] || "?"}
             </div>
           <div className="min-w-0 flex-1">
@@ -105,7 +105,7 @@ export function CustomerLedger({ db, upd, params, go, open, close, toast }) {
             <div className="text-xs text-slate-500">{t("ledger.outstanding")}</div>
             <div
               className={cx(
-                "text-3xl font-bold tabular-nums",
+                "md:text-3xl font-bold tabular-nums",
                 S.balance > 0 ? "text-rose-600" : "text-emerald-600",
               )}
             >

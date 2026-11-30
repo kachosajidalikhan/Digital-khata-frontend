@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BookOpen } from "lucide-react";
+import { BookOpen, Eye, EyeOff } from "lucide-react";
 import { Button } from "../../components/common/Button";
 import { Input } from "../../components/common/Field";
 import { apiErrorText, useI18n } from "../../i18n";
@@ -12,6 +12,7 @@ export function Login({ onDone, compact }) {
   const [f, setF] = useState({ shopName: "", username: api.getSession()?.username || "", password: "" });
   const [err, setErr] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [show, setShow] = useState(false);
   const set = (k, v) => setF((s) => ({ ...s, [k]: v }));
   const submit = async (e) => {
     e.preventDefault();
@@ -58,10 +59,21 @@ export function Login({ onDone, compact }) {
       <Input
         label={t("login.password")}
         dir="ltr"
-        type="password"
+        type={show ? "text" : "password"}
         autoComplete={mode === "login" ? "current-password" : "new-password"}
         value={f.password}
         onChange={(e) => set("password", e.target.value)}
+        suffix={
+          <button
+            type="button"
+            onClick={() => setShow((s) => !s)}
+            aria-label={show ? t("login.hide") : t("login.show")}
+            title={show ? t("login.hide") : t("login.show")}
+            className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 hover:text-emerald-700"
+          >
+            {show ? <EyeOff size={16} /> : <Eye size={16} />}
+          </button>
+        }
       />
       {err && <p className="text-sm text-rose-600">{apiErrorText(err)}</p>}
       <Button type="submit" disabled={busy} className="w-full justify-center">

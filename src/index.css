@@ -6,6 +6,66 @@ body {
   margin: 0;
 }
 
+@font-face {
+  font-family: "Runiga";
+  src: url("./assets/fonts/Runiga.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face{
+  font-family: "Symphonie";
+  src:url("./assets/fonts/SymphonieCalligraphyDEMO-Regular.otf");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+.shop-logo2{
+  font-family: "Symphonie";
+  font-size: 20px;
+  font-weight: normal;
+  text-align: center;
+  letter-spacing: 1px;
+  line-height: 1.3;
+}
+
+@font-face{
+  font-family: "Orange";
+  src:url("./assets/fonts/OrangeAvenueDEMO-Regular.otf");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+.shop-logo3 {
+  font-family: "Orange";
+  font-size: 20px;
+  font-weight: normal;
+  text-align: center;
+  letter-spacing: 1px;
+  line-height: 1.3;
+}
+
+@font-face{
+  font-family: "Orange2";
+  src:url("./assets/fonts/OrangeAvenueOutlineDEMO-Regular.otf");
+}
+.shop-logo4 {
+  font-family: "Orange2";
+  font-size: 20px; 
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+
+.shop-logo {
+  font-family: "Runiga";
+  font-size: 20px;
+  font-weight: normal;
+  text-align: center;
+  letter-spacing: 1px;
+  line-height: 1.3;
+}
+
 /* Urdu (RTL): readable Naskh font. Nastaliq chahiye to "Noto Nastaliq Urdu" yahan pehle likh dein. */
 :root[lang="ur"] body {
   font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, "Urdu Typesetting", sans-serif;

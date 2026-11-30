@@ -1,4 +1,4 @@
-import { BarChart3, BookOpen, LayoutDashboard, LogOut, Package, Users, Wallet } from "lucide-react";
+import { BarChart3, BookOpen, Store, LayoutDashboard, LogOut, Package, Users, Wallet } from "lucide-react";
 import { useI18n } from "../../i18n";
 import { cx } from "../../utils/formatting";
 import { LanguageSwitcher } from "../common/LanguageSwitcher";
@@ -16,15 +16,34 @@ export function Sidebar({ page, setPage, shopName, onLogout }) {
   const { t } = useI18n();
   return (
     <aside className="flex shrink-0 flex-col bg-gradient-to-b from-emerald-900 to-emerald-950 p-3 text-emerald-50 md:sticky md:top-0 md:h-screen md:w-64 md:p-5">
-      <div className="gap-3 px-2 py-2 md:mb-6 flex justify-center ">
-        <div className="px-2 py-3 md:mb-6 flex gap-4 justify-center items-center">
-          <div className="grid h-10 w-10 place-items-center rounded-xl bg-amber-400 text-emerald-950">
-            <BookOpen size={22} />
-          </div>
-          <bdi className="truncate text-xl font-bold" title={shopName}>{shopName || t("app.name")}</bdi>
+      {/* <div className="py-2 md:mb-6 flex justify-center items-center "> */}
+      <div className="flex items-center gap-2 py-3 md:mb-6 md:py-4">
+        <div className="grid md:flex hidden h-10 w-12 justify-center place-items-center rounded-xl bg-amber-400 text-emerald-950 md:w-16">
+          <Store size={26} />
         </div>
 
+        {/* flex-1 + min-w-0 + truncate: naam lamba ho to ... ban jaye, controls ko dhakka na de */}
+        <p className="shop-logo4 md:w-60 uppercase text-amber-300 md:mt-2" title={shopName}>
+          {shopName || t("app.name")}
+        </p>
+
+        {/* sirf mobile: shop name ke opposite side (end) par */}
+        <div className="ms-auto flex flex-col items-center gap-1.5 md:hidden">
+          <LanguageSwitcher tone="dark" vertical />
+          {onLogout && (
+            <button
+              onClick={onLogout}
+              aria-label={t("common.logout")}
+              title={t("common.logout")}
+              className="grid h-9 w-full place-items-center rounded-lg bg-white/10 text-emerald-100 hover:bg-white/20"
+            >
+              <LogOut size={16} />
+            </button>
+          )}
+        </div>
       </div>
+
+      {/* </div> */}
       <nav className="flex gap-1 overflow-x-auto md:flex-col">
         {NAV.map(([k, label, Icon]) => (
           <button
@@ -40,12 +59,14 @@ export function Sidebar({ page, setPage, shopName, onLogout }) {
           </button>
         ))}
       </nav>
-      <div className="mt-3 space-y-3 border-t border-white/10 px-2 pt-3 md:mt-auto">
+
+
+      <div className="mt-3 space-y-3 md:block hidden border-t border-white/10 px-2 pt-3 md:mt-auto">
         <div>
           <div className="mb-1.5 text-xs text-emerald-300">{t("lang.label")}</div>
           <LanguageSwitcher tone="dark" />
         </div>
-        {(shopName || onLogout) && (
+        {(onLogout) && (
           <div className="flex items-center justify-between gap-2">
             {onLogout && (
               <button
@@ -59,6 +80,14 @@ export function Sidebar({ page, setPage, shopName, onLogout }) {
           </div>
         )}
       </div>
-    </aside>
+
+
+
+
+      <p className="text-[10px] md:block hidden opacity-40 text-green-400">
+        Developed By: <br />
+        OrientSoft Solution Skardu Branch
+      </p>
+    </aside >
   );
 }

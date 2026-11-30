@@ -2,7 +2,7 @@ import { LANGS, useI18n } from "../../i18n";
 import { cx } from "../../utils/formatting";
 
 // tone="dark" for the sidebar, tone="light" for the login page
-export function LanguageSwitcher({ tone = "dark" }) {
+export function LanguageSwitcher({ tone = "dark", vertical = false }) {
   const { t, lang, setLang } = useI18n();
   const dark = tone === "dark";
   return (
@@ -10,7 +10,8 @@ export function LanguageSwitcher({ tone = "dark" }) {
       role="group"
       aria-label={t("lang.label")}
       className={cx(
-        "inline-flex flex-wrap rounded-xl p-0.5 text-xs font-semibold",
+        "rounded-xl p-0.5 text-xs font-semibold",
+        vertical ? "inline-flex flex-col" : "inline-flex md:flex-wrap",
         dark ? "bg-white/10" : "bg-slate-100",
       )}
     >
@@ -22,7 +23,8 @@ export function LanguageSwitcher({ tone = "dark" }) {
           aria-pressed={lang === code}
           onClick={() => setLang(code)}
           className={cx(
-            "rounded-lg px-2.5 py-1 transition",
+            "rounded-lg px-2.5 transition",
+            vertical ? "py-0.5 text-center text-[11px] leading-tight" : "py-1",
             lang === code
               ? dark
                 ? "bg-white text-emerald-900"

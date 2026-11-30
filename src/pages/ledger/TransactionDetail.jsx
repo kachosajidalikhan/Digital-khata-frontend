@@ -1,17 +1,20 @@
 import { useState } from "react";
-import { Ban, Pencil, RotateCcw } from "lucide-react";
+import { Ban, Pencil, Plus, RotateCcw, Trash2 } from "lucide-react";
 import { Button } from "../../components/common/Button";
-import { Input, Select } from "../../components/common/Field";
+import { Input, Select, field } from "../../components/common/Field";
 import { DocButtons } from "../../components/documents/DocButtons";
 import { Ltr } from "../../components/common/Ltr";
-import { METHODS } from "../../constants";
+import { METHODS, UNITS } from "../../constants";
 import { useApp } from "../../context/AppContext";
-import { useI18n } from "../../i18n";
+import { getLang, useI18n } from "../../i18n";
 import { buildReceiptDoc, typeLabel } from "../../services/documents/builders";
-import { buildLedger } from "../../utils/ledger";
+import { buildLedger, etot } from "../../utils/ledger";
 import { cx, fmtDateTime, fmtNum, nowISO, rs } from "../../utils/formatting";
 import { methodLabel, unitLabel } from "../../utils/labels";
+import { uid } from "../../utils/id";
+import { r2 } from "../../utils/money";
 import { applyChanges } from "../../utils/transactions";
+import { LINE_FIELD_KEYS, lineMissing, lineTouched } from "../../utils/validation";
 
 export const KIND_TONE = {
   purchase: "bg-amber-100 text-amber-800",
@@ -41,6 +44,8 @@ export function TransactionDetail({ cid, txKey }) {
   const [err, setErr] = useState(null);
   if (!tx) return <p className="text-sm text-slate-500">{t("ledger.notFound")}</p>;
   const set = (k, v) => setF((s) => ({ ...s, [k]: v }));
+  const setLine = (i, patch) =>
+    setF((s) => ({ ...s, lines: s.lines.map((l, j) => (j === i ? { ...l, ...patch } : l)) }));
   const linked = L.rows.filter((r) => r.kind === "payment" && r.entryId === tx.id && tx.kind === "purchase");
 
   const recOf = (d) =>
@@ -56,6 +61,10 @@ export function TransactionDetail({ cid, txKey }) {
       paid: tx.paid,
       paidMethod: tx.method || "Cash",
       direction: tx.direction || "decrease",
+      lines:
+        tx.source === "entry"
+          ? tx.items.map((l) => ({ k: uid(), name: l.name, qty: l.qty, unit: l.unit, price: l.price }))
+          : undefined,
     });
     setErr(null);
     setMode("edit");
@@ -63,10 +72,29 @@ export function TransactionDetail({ cid, txKey }) {
   const saveEdit = () => {
     if (!f.date) return setErr("ledger.errDate");
     if (tx.source !== "entry" && !(+f.amount > 0)) return setErr("ledger.errAmount");
-    if (tx.source === "entry" && (+f.paid < 0 || +f.paid > tx.total)) return setErr("khata.errPaidTooMuch");
+    let lines;
+    if (tx.source === "entry") {
+      const used = f.lines.map((l, i) => ({ l, i })).filter(({ l }) => lineTouched(l));
+      if (!used.length) return setErr("khata.errAtLeastOne");
+      const bad = used.find(({ l }) => lineMissing(l).length);
+      if (bad)
+        return setErr({
+          key: "khata.errLine",
+          params: {
+            n: bad.i + 1,
+            fields: lineMissing(bad.l)
+              .map((k) => t(LINE_FIELD_KEYS[k]))
+              .join(getLang() === "ur" ? "، " : ", "),
+          },
+        });
+      lines = used.map(({ l }) => ({ name: l.name.trim(), qty: +l.qty, unit: l.unit, price: +l.price }));
+      const newTotal = etot({ lines });
+      if (+f.paid < 0 || +f.paid > newTotal) return setErr("khata.errPaidTooMuch");
+      if (r2((+f.paid || 0) + tx.linkedPaid) > newTotal) return setErr("ledger.errBelowPaid");
+    }
     const changes =
       tx.source === "entry"
-        ? { date: f.date, note: f.note, paid: +f.paid || 0, paidMethod: f.paidMethod }
+        ? { date: f.date, note: f.note, lines, paid: +f.paid || 0, paidMethod: f.paidMethod }
         : tx.source === "payment"
           ? { date: f.date, note: f.note, amount: +f.amount, method: f.method }
           : {
@@ -120,13 +148,16 @@ export function TransactionDetail({ cid, txKey }) {
       "voided",
       "voidReason",
       "voidedAt",
+      "lines",
     ].includes(k)
       ? t(`ledger.field.${k}`)
       : k;
   const showVal = (k, v) =>
     v === null || v === undefined || v === ""
       ? "–"
-      : k === "voided"
+      : Array.isArray(v)
+        ? v.map((l) => `${l.name} ${l.qty}×${l.price}`).join(", ")
+        : k === "voided"
         ? v
           ? t("ledger.voided")
           : t("ledger.valid")
@@ -202,12 +233,95 @@ export function TransactionDetail({ cid, txKey }) {
               )}
             </>
           )}
+          {tx.source === "entry" && (
+            <div className="space-y-2 sm:col-span-2">
+              <datalist id="edit-units">
+                {UNITS.map((u) => (
+                  <option key={u} value={u} label={unitLabel(u)} />
+                ))}
+              </datalist>
+              <div className="text-xs font-medium text-slate-500">{t("common.item")}</div>
+              {f.lines.map((l, i) => (
+                <div
+                  key={l.k}
+                  className="grid grid-cols-2 items-center gap-2 rounded-xl bg-slate-50 p-2 md:grid-cols-[2fr_.8fr_1fr_1fr_36px]"
+                >
+                  <input
+                    className={cx(field, "col-span-2 mt-0 md:col-span-1")}
+                    dir="auto"
+                    aria-label={t("common.item")}
+                    value={l.name}
+                    onChange={(e) => setLine(i, { name: e.target.value })}
+                  />
+                  <input
+                    className={cx(field, "mt-0")}
+                    dir="ltr"
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label={t("common.qty")}
+                    value={l.qty}
+                    onChange={(e) => setLine(i, { qty: e.target.value })}
+                  />
+                  <input
+                    className={cx(field, "mt-0")}
+                    list="edit-units"
+                    dir="auto"
+                    aria-label={t("common.unit")}
+                    value={l.unit}
+                    onChange={(e) => setLine(i, { unit: e.target.value })}
+                  />
+                  <input
+                    className={cx(field, "mt-0")}
+                    dir="ltr"
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label={t("common.rate")}
+                    value={l.price}
+                    onChange={(e) => setLine(i, { price: e.target.value })}
+                  />
+                  <Button
+                    v="g"
+                    className="px-2"
+                    aria-label={t("common.remove")}
+                    title={t("common.remove")}
+                    onClick={() =>
+                      setF((s) => ({
+                        ...s,
+                        lines: s.lines.length > 1 ? s.lines.filter((_, j) => j !== i) : s.lines,
+                      }))
+                    }
+                  >
+                    <Trash2 size={16} />
+                  </Button>
+                </div>
+              ))}
+              <div className="flex items-center justify-between">
+                <Button
+                  v="o"
+                  onClick={() =>
+                    setF((s) => ({ ...s, lines: [...s.lines, { k: uid(), name: "", qty: 1, unit: "kg", price: 0 }] }))
+                  }
+                >
+                  <Plus size={16} />
+                  {t("khata.addItem")}
+                </Button>
+                <div className="text-end">
+                  <div className="text-xs text-slate-400">{t("common.total")}</div>
+                  <div className="text-xl font-bold tabular-nums">{rs(etot({ lines: f.lines }))}</div>
+                </div>
+              </div>
+            </div>
+          )}
           <div className="sm:col-span-2">
             <Input label={t("common.note")} value={f.note} onChange={(e) => set("note", e.target.value)} />
           </div>
         </div>
         <p className="mt-2 text-xs text-slate-400">{t("ledger.editNote")}</p>
-        {err && <p className="mt-3 text-sm text-rose-600">{t(err)}</p>}
+        {err && (
+          <p className="mt-3 text-sm text-rose-600">{typeof err === "string" ? t(err) : t(err.key, err.params)}</p>
+        )}
         <div className="mt-5 flex justify-end gap-2">
           <Button v="g" onClick={() => setMode("view")}>
             {t("common.cancel")}

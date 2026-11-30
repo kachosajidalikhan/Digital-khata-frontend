@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Plus, Printer, Save, Trash2, UserPlus } from "lucide-react";
+import { Plus, Printer, Save, Trash2, UserPlus, Pencil } from "lucide-react";
 import { Button } from "../../components/common/Button";
 import { Card } from "../../components/common/Card";
 import { Input, Select, field } from "../../components/common/Field";
@@ -18,14 +18,15 @@ import { parseMoney, r2 } from "../../utils/money";
 import { stamp } from "../../utils/transactions";
 import { LINE_FIELD_KEYS, lineMissing, lineTouched } from "../../utils/validation";
 import { CustomerForm } from "../customers/CustomerForm";
+import { CustomerPicker } from "../../components/common/CustomerPicker";
 
 const blank = () => ({ k: uid(), name: "", qty: 1, unit: "kg", price: 0 }); // k = stable row key (not saved)
 export function KhataEntryForm({ db, upd, open, close, toast, prefillCid }) {
   const { t } = useI18n();
   const act = db.customers.filter((c) => !c.arch);
   const [cn, setCn] = useState(
-      prefillCid && act.some((c) => c.cid === prefillCid) ? prefillCid : act[0]?.cid || "",
-    ),
+    prefillCid && act.some((c) => c.cid === prefillCid) ? prefillCid : act[0]?.cid || "",
+  ),
     [date, setDate] = useState(today()),
     [note, setNote] = useState("");
   const [lines, setLines] = useState([blank()]),
@@ -125,8 +126,9 @@ export function KhataEntryForm({ db, upd, open, close, toast, prefillCid }) {
               <Printer size={16} />
               {t("khata.saveAndPrint")}
             </Button>
-            <Button v="g" onClick={close}>
-              {t("khata.back")}
+            <Button v="o" onClick={close}>
+              <Pencil size={16} />
+              {t("khata.edit")}
             </Button>
             <DocButtons build={() => doc} filename={`receipt-${doc.header[0][1]}.pdf`} />
           </>
@@ -139,14 +141,7 @@ export function KhataEntryForm({ db, upd, open, close, toast, prefillCid }) {
     <Card>
       <div className="grid gap-3 sm:grid-cols-3">
         <div>
-          <Select label={t("common.customer")} value={cn} onChange={(e) => setCn(e.target.value)}>
-            {act.map((c) => (
-              <option key={c.cid} value={c.cid}>
-                {c.name}
-                {c.cnicNo ? ` (${c.cnicNo})` : c.phone ? ` (${c.phone})` : ""}
-              </option>
-            ))}
-          </Select>
+          <CustomerPicker label={t("common.customer")} customers={act} value={cn} onChange={setCn} />
           <button
             type="button"
             onClick={addCustomer}

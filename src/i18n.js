@@ -7,7 +7,7 @@ export const DEFAULT_LANG = "en";
 const STORAGE_KEY = "khata-lang";
 
 export const LANGS = {
-  en: { label: "English", dir: "ltr", html: "en" },
+  en: { label: "Eng", dir: "ltr", html: "en" },
   ur: { label: "اردو", dir: "rtl", html: "ur" },
 };
 const DICTS = { en, ur };

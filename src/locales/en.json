@@ -1,7 +1,7 @@
 {
   "app": {
-    "name": "Khata Manager",
-    "tagline": "Credit & recovery"
+    "name": "Khata Management",
+    "tagline": "DIGITAL KHATA MANAGEMENT"
   },
   "lang": {
     "label": "Language"
@@ -73,7 +73,21 @@
     "recent": "Recent transactions",
     "type": "Type",
     "topOutstanding": "Top outstanding customers",
-    "transactions": "Transactions"
+    "transactions": "Transactions",
+    "daily": "Daily",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "periodDay": "Today",
+    "periodMonth": "This month",
+    "periodYear": "This year",
+    "credit": "Credit given",
+    "paymentsIn": "Payments received",
+    "backToToday": "Back to today"
+  },
+  "picker": {
+    "search": "Search name, CNIC or phone",
+    "noMatch": "No customer found",
+    "more": "{count} more, keep typing to narrow down"
   },
   "customers": {
     "title": "Customer Management",
@@ -136,7 +150,8 @@
     "toastSavedItems": "Credit saved ({count} new item(s) added to the Items list)",
     "paidNow": "Paid now (optional)",
     "errPaidTooMuch": "The paid amount cannot be more than the total.",
-    "errDuplicate": "This entry was already saved a moment ago."
+    "errDuplicate": "This entry was already saved a moment ago.",
+    "edit": "Edit"
   },
   "payments": {
     "title": "Payments / Recovery",
@@ -286,6 +301,7 @@
     "showing": "Showing {shown} of {total} transactions",
     "periodTotals": "Totals of the listed rows",
     "period": "Period",
+    "errBelowPaid": "New total is less than the amount already paid on this bill.",
     "preset": {
       "all": "All time",
       "today": "Today",
@@ -361,7 +377,8 @@
       "direction": "Effect",
       "voided": "Status",
       "voidReason": "Reason",
-      "voidedAt": "Voided at"
+      "voidedAt": "Voided at",
+      "lines": "Items"
     }
   },
   "types": {

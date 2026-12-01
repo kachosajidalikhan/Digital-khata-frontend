@@ -5,24 +5,25 @@ import { Input } from "../../components/common/Field";
 import { apiErrorText, useI18n } from "../../i18n";
 import * as api from "../../services/sync/api";
 
-// Sign in / create shop. Used as the first screen and (compact) when the session expired.
+// Sign in only. Used as the first screen and (compact) when the session expired.
 export function Login({ onDone, compact }) {
   const { t } = useI18n();
-  const [mode, setMode] = useState("login");
-  const [f, setF] = useState({ shopName: "", username: api.getSession()?.username || "", password: "" });
+  const [f, setF] = useState({ username: api.getSession()?.username || "", password: "" });
   const [err, setErr] = useState(null);
   const [busy, setBusy] = useState(false);
   const [show, setShow] = useState(false);
   const set = (k, v) => setF((s) => ({ ...s, [k]: v }));
+  const [notice] = useState(() => {
+    const n = sessionStorage.getItem("khata-notice");
+    sessionStorage.removeItem("khata-notice");
+    return n;
+  });
   const submit = async (e) => {
     e.preventDefault();
     setBusy(true);
     setErr(null);
     try {
-      const s =
-        mode === "login"
-          ? await api.login(f.username.trim(), f.password)
-          : await api.register(f.shopName.trim(), f.username.trim(), f.password);
+      const s = await api.login(f.username.trim(), f.password);
       api.setSession(s);
       onDone(s);
     } catch (e2) {
@@ -42,13 +43,6 @@ export function Login({ onDone, compact }) {
         </div>
       )}
       {compact && <h2 className="pe-6 text-lg font-bold">{t("sync.loginAgain")}</h2>}
-      {mode === "register" && (
-        <Input
-          label={t("login.shopName")}
-          value={f.shopName}
-          onChange={(e) => set("shopName", e.target.value)}
-        />
-      )}
       <Input
         label={t("login.username")}
         dir="ltr"
@@ -60,7 +54,7 @@ export function Login({ onDone, compact }) {
         label={t("login.password")}
         dir="ltr"
         type={show ? "text" : "password"}
-        autoComplete={mode === "login" ? "current-password" : "new-password"}
+        autoComplete="current-password"
         value={f.password}
         onChange={(e) => set("password", e.target.value)}
         suffix={
@@ -75,22 +69,11 @@ export function Login({ onDone, compact }) {
           </button>
         }
       />
+      {notice && <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-800">{t(`api.${notice}`)}</p>}
       {err && <p className="text-sm text-rose-600">{apiErrorText(err)}</p>}
       <Button type="submit" disabled={busy} className="w-full justify-center">
-        {busy ? t("login.busy") : mode === "login" ? t("login.signIn") : t("login.createShop")}
+        {busy ? t("login.busy") : t("login.signIn")}
       </Button>
-      {!compact && (
-        <button
-          type="button"
-          className="text-sm text-emerald-700 hover:underline"
-          onClick={() => {
-            setMode(mode === "login" ? "register" : "login");
-            setErr(null);
-          }}
-        >
-          {mode === "login" ? t("login.toRegister") : t("login.toLogin")}
-        </button>
-      )}
     </form>
   );
   if (compact) return form;

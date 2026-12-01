@@ -59,6 +59,29 @@ body {
 
 .shop-logo {
   font-family: "Runiga";
+  /* font-size: 20px;
+  font-weight: normal;
+  letter-spacing: 1px;
+  line-height: 1.3; */
+}
+
+@font-face{
+  font-family: "Logofont";
+  src:url("./assets/fonts/Craze.ttf");
+}
+.shop-logo5{
+  font-family: "Logofont";
+  font-size: 20px;
+  font-weight: normal;
+  letter-spacing: 1px;
+  line-height: 1.3;
+}
+@font-face{
+  font-family: "Logofont2";
+  src:url("./assets/fonts/Moldie\ Demo.otf");
+}
+.shop-logo6{
+  font-family: "Logofont2";
   font-size: 20px;
   font-weight: normal;
   letter-spacing: 1px;

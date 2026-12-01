@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import { ConfirmBox } from "./components/common/ConfirmBox";
 import { SyncBadge } from "./components/common/SyncBadge";
 import { useSync } from "./hooks/useSync";
@@ -47,6 +47,13 @@ export function Workspace({ session, onSession }) {
   const { modal, open, close } = useModal();
   const Page = PAGES[page];
 
+  useEffect(() => {
+    if (sync.status.phase !== "disabled") return;
+    clearSession();
+    sessionStorage.setItem("khata-notice", "account_disabled");
+    onSession(null); // session nahi to app seedha Login screen par chali jati hai
+  }, [sync.status.phase]);
+
   if (loadError) {
     return (
       <div className="grid min-h-screen place-items-center bg-slate-100 p-6 text-center">
@@ -83,16 +90,16 @@ export function Workspace({ session, onSession }) {
   const logout = LOCAL_MODE
     ? undefined
     : () =>
-        sync.status.pending > 0
-          ? open(
-              <ConfirmBox
-                message={t("sync.logoutPending", { n: sync.status.pending })}
-                confirmLabel={t("common.logout")}
-                close={close}
-                onConfirm={doLogout}
-              />,
-            )
-          : doLogout();
+      sync.status.pending > 0
+        ? open(
+          <ConfirmBox
+            message={t("sync.logoutPending", { n: sync.status.pending })}
+            confirmLabel={t("common.logout")}
+            close={close}
+            onConfirm={doLogout}
+          />,
+        )
+        : doLogout();
   const badgeClick = () => {
     const ph = sync.status.phase;
     if (ph === "authExpired" || ph === "loggedOut")

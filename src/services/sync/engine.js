@@ -19,7 +19,7 @@ export function createSyncEngine({
   store,
   getSession,
   isOnline = () => true,
-  onStatus = () => {},
+  onStatus = () => { },
 }) {
   let state = emptyState();
   let loaded = false;
@@ -78,7 +78,7 @@ export function createSyncEngine({
   }
 
   async function pull() {
-    for (;;) {
+    for (; ;) {
       const r = await api.authed(`/api/sync/pull?since=${state.since}`);
       if (r.changes.length) {
         let applied = [];
@@ -130,7 +130,8 @@ export function createSyncEngine({
       await persist();
       emit({ phase: "synced", pending: pendingKeys().length, lastSyncAt: Date.now() });
     } catch (e) {
-      if (e.code === "auth" || e.status === 401) emit({ phase: "authExpired" });
+      if (e.code === "account_disabled") emit({ phase: "disabled" });
+      else if (e.code === "auth" || e.status === 401) emit({ phase: "authExpired" });
       else if (e.code === "network" || e.status === 0)
         emit({ phase: "offline", pending: pendingKeys().length });
       else emit({ phase: "error", error: e.message || "Sync failed" });

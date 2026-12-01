@@ -23,9 +23,9 @@ export function Sidebar({ page, setPage, shopName, onLogout }) {
         </div>
 
         {/* flex-1 + min-w-0 + truncate: naam lamba ho to ... ban jaye, controls ko dhakka na de */}
-        <p className="shop-logo md:w-60 uppercase text-amber-300 md:mt-2" title={shopName}>
+        <p className="shop-logo6 md:w-60 uppercase text-amber-300 md:mt-2" title={shopName}>
           {shopName || t("app.name")}
-        <div className="text-[10px] text-white">{t("app.tagline")}</div>
+        <div className="text-[10px] shop-logo text-white">{t("app.tagline")}</div>
         </p>
 
         {/* sirf mobile: shop name ke opposite side (end) par */}

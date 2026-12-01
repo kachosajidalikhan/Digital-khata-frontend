@@ -270,7 +270,8 @@
     "not_found": "This address does not exist",
     "rate_limited": "Too many attempts, please try again later",
     "storage": "Could not save on this device",
-    "quota": "Device storage is full. Make a backup and free some space."
+    "quota": "Device storage is full. Make a backup and free some space.",
+    "account_disabled": "Your account has been disabled. Please contact support."
   },
   "export": {
     "note": "Copy this text and save it in a file named {name}.",

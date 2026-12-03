@@ -417,5 +417,9 @@
     "busy": "Please wait...",
     "toRegister": "Need a new shop account?",
     "toLogin": "Already have an account? Sign in"
-  }
+  },
+  "theme": { 
+    "light": "Light mode", 
+    "dark": "Dark mode", 
+    "system": "Auto (phone setting)" }
 }

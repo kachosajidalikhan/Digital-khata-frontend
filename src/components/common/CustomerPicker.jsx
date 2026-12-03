@@ -114,7 +114,7 @@ export function CustomerPicker({ label, customers, value, onChange }) {
           ref={listRef}
           role="listbox"
           onMouseDown={(e) => e.preventDefault()} // click se input ka blur na ho
-          className="absolute z-30 mt-1 max-h-64 w-full overflow-auto rounded-xl border border-slate-200 bg-white py-1 shadow-lg"
+          className="absolute z-30 mt-1 max-h-64 w-full overflow-auto rounded-xl border border-slate-200 bg-surface py-1 shadow-lg"
         >
           {shown.length === 0 && <li className="px-3 py-2 text-sm text-slate-400">{t("picker.noMatch")}</li>}
           {shown.map((c, i) => (

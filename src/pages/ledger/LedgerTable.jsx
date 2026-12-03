@@ -57,7 +57,7 @@ export function LedgerTable({ rows, openingAt, startsAtBeginning, onView }) {
               <tr
                 key={r.key}
                 className={cx(
-                  "cursor-pointer hover:bg-emerald-50/40",
+                  "cursor-pointer hover:bg-emerald-500/10",
                   r.voided && "text-slate-400 line-through",
                 )}
                 onClick={() => onView(r)}

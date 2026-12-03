@@ -31,7 +31,7 @@ export function ItemForm({ init, upd, close }) {
           <option key={u} value={u} label={unitLabel(u)} />
         ))}
       </datalist>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-2 sm:grid-cols-3">
         <Input
           label={t("items.nameLabel")}
           value={f.name}

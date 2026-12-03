@@ -42,7 +42,7 @@ export function Modal({ onClose, children, wide }) {
 
   return (
     <div
-      className="fixed inset-0 z-40 flex items-start justify-center overflow-y-auto bg-slate-900/50 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-40 flex items-start justify-center overflow-y-auto bg-black/50 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
@@ -51,7 +51,7 @@ export function Modal({ onClose, children, wide }) {
         aria-modal="true"
         tabIndex={-1}
         className={cx(
-          "relative mt-8 w-full rounded-2xl bg-white p-6 shadow-2xl outline-none",
+          "relative mt-8 w-full rounded-2xl bg-surface p-6 shadow-2xl outline-none",
           wide ? "max-w-3xl" : "max-w-xl",
         )}
         onClick={(e) => e.stopPropagation()}

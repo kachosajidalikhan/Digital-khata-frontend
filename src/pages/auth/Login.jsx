@@ -36,7 +36,7 @@ export function Login({ onDone, compact }) {
     <form onSubmit={submit} className="space-y-3">
       {!compact && (
         <div className="mb-2 flex items-center gap-3">
-          <div className="grid h-11 w-11 place-items-center rounded-xl bg-amber-400 text-emerald-950">
+          <div className="grid h-11 w-11 place-items-center rounded-xl bg-surface text-emerald-950">
             <BookOpen size={22} />
           </div>
           <h1 className="text-xl font-bold">{t("app.name")}</h1>
@@ -79,7 +79,7 @@ export function Login({ onDone, compact }) {
   if (compact) return form;
   return (
     <div className="grid min-h-screen place-items-center bg-slate-100 p-4">
-      <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-lg">{form}</div>
+      <div className="w-full max-w-sm rounded-2xl bg-surface p-6 shadow-lg">{form}</div>
     </div>
   );
 }

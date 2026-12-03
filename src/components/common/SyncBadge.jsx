@@ -8,8 +8,8 @@ export function SyncBadge({ status, onClick }) {
   if (status.phase === "local" || status.phase === "idle") return null;
   const map = {
     synced: [Cloud, t("sync.synced"), "bg-emerald-600"],
-    syncing: [Loader2, t("sync.syncing"), "bg-slate-700"],
-    offline: [CloudOff, t("sync.offline", { n: status.pending }), "bg-slate-700"],
+    syncing: [Loader2, t("sync.syncing"), "bg-[#334155]"],
+    offline: [CloudOff, t("sync.offline", { n: status.pending }), "bg-[#334155]"],
     authExpired: [LogIn, t("sync.loginToSync"), "bg-amber-600"],
     loggedOut: [LogIn, t("sync.loginToSync"), "bg-amber-600"],
     error: [AlertTriangle, t("sync.error"), "bg-rose-600"],

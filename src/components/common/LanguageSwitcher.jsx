@@ -28,10 +28,10 @@ export function LanguageSwitcher({ tone = "dark", vertical = false }) {
             lang === code
               ? dark
                 ? "bg-white text-emerald-900"
-                : "bg-white text-emerald-800 shadow-sm"
+                : "bg-surface text-emerald-800 shadow-sm"
               : dark
                 ? "text-emerald-100 hover:bg-white/10"
-                : "text-slate-600 hover:bg-white/70",
+                : "text-slate-600 hover:bg-surface/70",
           )}
         >
           {l.label}

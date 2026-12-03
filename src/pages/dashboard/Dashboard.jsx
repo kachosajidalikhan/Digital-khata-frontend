@@ -37,7 +37,7 @@ export function Dashboard({ db, setPage, go }) {
   const tx = allTx(db).filter((r) => !r.voided);
   const years = [...new Set([...tx.map((r) => r.date.slice(0, 4)), day.slice(0, 4)])].sort().reverse();
   const pick =
-    "rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-sm outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100";
+    "rounded-xl border border-slate-200 bg-surface px-3 py-1.5 text-sm outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100";
   const inPeriod = tx.filter((r) => r.date.startsWith(prefix));
   const newU = inPeriod.reduce((a, r) => a + r.udhaar, 0);
   const rec = inPeriod.reduce((a, r) => a + r.payment, 0);

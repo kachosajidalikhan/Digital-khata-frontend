@@ -64,7 +64,7 @@ export function CustomerLedger({ db, upd, params, go, open, close, toast }) {
       </PageHeader>
 
       <Card>
-        <div className="flex flex-wrap items-start gap-5">
+        <div className="md:flex md:flex-wrap  items-start gap-5">
             <div className="grid md:h-20 md:w-20 h-10 w-10 shrink-0 place-items-center rounded-2xl bg-emerald-100 text-3xl font-bold text-emerald-700">
               {Array.from(c.name.trim())[0] || "?"}
             </div>
